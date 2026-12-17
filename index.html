@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mentor Classy CRM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16140f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mentor Classy CRM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#16140f;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f5f3ee;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #splash{position:fixed;inset:0;display:grid;place-items:center;background:#16140f;color:#d9d3c5;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .3s;z-index:2}
+  #splash img{width:96px;height:96px;display:block;margin:0 auto 18px}
+  #splash b{display:block;color:#fff;font-size:20px;margin-bottom:6px;text-align:center}
+  #splash small{display:block;text-align:center;color:#8d877a}
+  #splash.off{opacity:0;pointer-events:none}
+  #offline{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#c8312f;color:#fff;padding:10px 16px;border-radius:12px;font:600 13px system-ui,sans-serif;z-index:3}
+</style>
+</head>
+<body>
+<div id="splash"><div><img src="icon-192.png" alt=""><b>Mentor Classy CRM</b><small id="msg">Chargement…</small></div></div>
+<div id="offline">Pas de connexion internet — les changements ne peuvent pas être enregistrés.</div>
+<iframe id="app" title="Mentor Classy CRM" allow="clipboard-write"></iframe>
+<script>
+  /* ⬇️ Collez ici l’URL de votre application web Apps Script (Déployer › Gérer les déploiements › URL, finit par /exec) */
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbwEbOKxVc0xJYp3yVe6DvAJlCQ85_l06U-dH_UkLwPU896KL-UOmR2VUKZKqYUJO4peug/exec';
+
+  const f = document.getElementById('app'), sp = document.getElementById('splash'), off = document.getElementById('offline');
+  if (APP_URL.includes('VOTRE_ID')) {
+    document.getElementById('msg').textContent = 'Configuration : collez l’URL Apps Script dans index.html';
+  } else {
+    f.src = APP_URL;
+    f.addEventListener('load', () => setTimeout(() => sp.classList.add('off'), 300));
+    setTimeout(() => sp.classList.add('off'), 8000);
+  }
+  const net = () => { off.style.display = navigator.onLine ? 'none' : 'block'; };
+  addEventListener('online', net); addEventListener('offline', net); net();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
